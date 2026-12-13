@@ -8,5 +8,9 @@ const LINE =
   "★☆☆☆☆ Friday I'm fat with payday; by Monday I'm holding receipts, a $9.99 meditation app he opened once, three delivery fees, and lint. He calls it budgeting — I call it a crime scene.";
 
 // Gate checked locally with ./test.sh: 184 of 199 characters.
+// Fail loudly rather than write an entry the gate would reject.
+if (LINE.length < 1 || LINE.length > 199 || LINE.includes("\n")) {
+  throw new Error(`entry line breaks the gate: ${LINE.length} characters`);
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
